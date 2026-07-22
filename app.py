@@ -9,7 +9,13 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 APP_DIR = Path(__file__).parent
-PHOTO_PATH = APP_DIR / "photo.png"
+PICTURES_DIR = APP_DIR / "pictures"
+PHOTO_PATH = PICTURES_DIR / "photo.png"
+USER_AVATAR_PATH = PICTURES_DIR / "user.png"
+ASSISTANT_AVATAR_PATH = PICTURES_DIR / "chatbot-logo.png"
+
+USER_AVATAR = str(USER_AVATAR_PATH) if USER_AVATAR_PATH.exists() else None
+ASSISTANT_AVATAR = str(ASSISTANT_AVATAR_PATH) if ASSISTANT_AVATAR_PATH.exists() else "🤖"
 
 
 WELCOME_MESSAGE = {
@@ -74,7 +80,8 @@ selected_prompt = None
 
 # --- DISPLAY CHAT HISTORY ---
 for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
+    avatar = ASSISTANT_AVATAR if message["role"] == "assistant" else USER_AVATAR
+    with st.chat_message(message["role"], avatar=avatar):
         st.markdown(message["content"])
 
 # --- SUGGESTED PROMPTS (Placed right below the welcome message) ---
@@ -98,11 +105,11 @@ prompt = user_input or selected_prompt
 if prompt:
     # 1. Append & render user message
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(prompt)
 
     # 2. Generate and render response
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
         with st.spinner("Thinking..."):
             try:
                 response = chatbot.chat(prompt)

@@ -1,5 +1,21 @@
-import chatbot
+import logging
+from pathlib import Path
+
 import streamlit as st
+
+import chatbot
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+APP_DIR = Path(__file__).parent
+PHOTO_PATH = APP_DIR / "photo.png"
+
+
+WELCOME_MESSAGE = {
+    "role": "assistant",
+    "content": "Hi! I'm Eliott's AI agent. Ask me anything about his experience, skills, or background.",
+}
 
 st.set_page_config(
     page_title="Eliott Wolf | AI Assistant",
@@ -7,29 +23,51 @@ st.set_page_config(
     layout="centered",
 )
 
+# --- STYLING ---
+st.markdown(
+    """
+    <style>
+        #MainMenu {visibility: hidden;}
+        footer {visibility: hidden;}
+        [data-testid="stSidebar"] .stButton button,
+        [data-testid="stSidebar"] a[data-testid="stBaseLinkButton-secondary"] {
+            width: 100%;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 # --- SIDEBAR ---
 with st.sidebar:
-    st.image("/Users/wolfeliott/Desktop/me.ia/photo.png", use_container_width=True)
+    if PHOTO_PATH.exists():
+        st.image(str(PHOTO_PATH), use_container_width=True)
     st.title("Eliott Wolf")
     st.caption("Data Science Consultant & GenAI Specialist")
-    st.markdown("📍 Brussels, Belgium")
-    st.markdown("✉️ eliott.wolf@sailpeak.com")
-    st.markdown("📞 +32 484 49 09 60")
-    st.markdown("[GitHub](https://github.com/woeli)")
     st.divider()
 
+    st.markdown("**📍 Location**")
+    st.markdown("Brussels, Belgium")
+    st.markdown("**✉️ Email**")
+    st.markdown("[eliott.wolf@sailpeak.com](mailto:eliott.wolf@sailpeak.com)")
+    st.markdown("**📞 Phone**")
+    st.markdown("+32 484 49 09 60")
+
+    st.divider()
+    st.link_button("View GitHub Profile", "https://github.com/woeli", use_container_width=True)
+
+    if st.button("🗑️ Clear conversation", use_container_width=True):
+        st.session_state.messages = [WELCOME_MESSAGE]
+        st.rerun()
+
 # --- HEADER ---
-st.title("🤖 Chat with Eliott's AI Agent")
+st.title("Chat with Eliott's AI Agent")
 st.caption("Ask anything about Eliott's profile, skills, or experience.")
+st.divider()
 
 # --- INITIALIZE SESSION STATE ---
 if "messages" not in st.session_state:
-    st.session_state.messages = [
-        {
-            "role": "assistant",
-            "content": "Hi! I'm Eliott's AI agent. Ask me anything about his experience, skills, or background.",
-        }
-    ]
+    st.session_state.messages = [WELCOME_MESSAGE]
 
 # Variable to capture button clicks
 selected_prompt = None
@@ -68,10 +106,16 @@ if prompt:
         with st.spinner("Thinking..."):
             try:
                 response = chatbot.chat(prompt)
-            except Exception as e:
-                response = f"Sorry, something went wrong: {e}"
+            except Exception:
+                logger.exception("Chatbot failed to generate a response")
+                response = (
+                    "Sorry, I'm having trouble responding right now. "
+                    "Please try again in a moment, or reach out to Eliott directly."
+                )
         st.markdown(response)
 
     # 3. Save assistant message & rerun to update UI state
     st.session_state.messages.append({"role": "assistant", "content": response})
     st.rerun()
+
+st.caption("This assistant is AI-generated and may occasionally be inaccurate.")

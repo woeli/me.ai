@@ -30,14 +30,39 @@ st.set_page_config(
 )
 
 # --- STYLING ---
-st.markdown(
-    """
-    <style>
+st.markdown("""
+   <style>
+        /* Hide Default Streamlit Menu & Footer */
         #MainMenu {visibility: hidden;}
         footer {visibility: hidden;}
+
+        /* Sidebar Button Full Width */
         [data-testid="stSidebar"] .stButton button,
         [data-testid="stSidebar"] a[data-testid="stBaseLinkButton-secondary"] {
             width: 100%;
+        }
+
+        /* USER CHAT MESSAGE BOX */
+        [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+            background-color: #1E293B !important; /* Elegant slate blue fill */
+            border: 1px solid #334155 !important;  /* Subtle border */
+            border-radius: 12px !important;
+            padding: 12px 16px !important;
+        }
+
+        /* ASSISTANT CHAT MESSAGE BOX */
+        [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
+            background-color: #0F172A !important; /* Slightly darker slate fill */
+            border: 1px solid #1E293B !important;
+            border-radius: 12px !important;
+            padding: 12px 16px !important;
+        }
+
+        /* ENSURE SHARP CONTRAST FOR ALL CHAT TEXT */
+        [data-testid="stChatMessage"] p {
+            color: #F8FAFC !important;
+            font-size: 0.95rem;
+            line-height: 1.5;
         }
     </style>
     """,

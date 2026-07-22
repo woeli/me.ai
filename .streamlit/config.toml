@@ -1,6 +1,7 @@
 [theme]
-primaryColor = "#3B82F6"          # Vibrant electric blue for active elements/buttons
-backgroundColor = "#0F172A"       # Deep slate main background
-secondaryBackgroundColor = "#1E293B" # Dark contrast background for sidebar/cards
-textColor = "#F8FAFC"             # Crisp off-white text
-font = "sans serif"
+primaryColor = "#2563EB"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F1F5F9"
+textColor = "#0F172A"
+font = "sans serif" 
+

@@ -20,54 +20,16 @@ ASSISTANT_AVATAR = str(ASSISTANT_AVATAR_PATH) if ASSISTANT_AVATAR_PATH.exists() 
 
 WELCOME_MESSAGE = {
     "role": "assistant",
-    "content": "Hi! I'm Eliott's AI agent. Ask me anything about his experience, skills, or background.",
+    "content": "Hi! I'm Eliott's Professional agent. Ask me anything about his experience, skills, or background.",
 }
 
 st.set_page_config(
-    page_title="Eliott Wolf | AI Assistant",
-    page_icon="🤖",
+    page_title="Eliott Wolf | Professional Assistant",
     layout="centered",
+    page_icon="🐺",
 )
 
-# --- STYLING ---
-st.markdown("""
-   <style>
-        /* Hide Default Streamlit Menu & Footer */
-        #MainMenu {visibility: hidden;}
-        footer {visibility: hidden;}
 
-        /* Sidebar Button Full Width */
-        [data-testid="stSidebar"] .stButton button,
-        [data-testid="stSidebar"] a[data-testid="stBaseLinkButton-secondary"] {
-            width: 100%;
-        }
-
-        /* USER CHAT MESSAGE BOX */
-        [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
-            background-color: #1E293B !important; /* Elegant slate blue fill */
-            border: 1px solid #334155 !important;  /* Subtle border */
-            border-radius: 12px !important;
-            padding: 12px 16px !important;
-        }
-
-        /* ASSISTANT CHAT MESSAGE BOX */
-        [data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarAssistant"]) {
-            background-color: #0F172A !important; /* Slightly darker slate fill */
-            border: 1px solid #1E293B !important;
-            border-radius: 12px !important;
-            padding: 12px 16px !important;
-        }
-
-        /* ENSURE SHARP CONTRAST FOR ALL CHAT TEXT */
-        [data-testid="stChatMessage"] p {
-            color: #F8FAFC !important;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 # --- SIDEBAR ---
 with st.sidebar:
@@ -92,7 +54,7 @@ with st.sidebar:
         st.rerun()
 
 # --- HEADER ---
-st.title("Chat with Eliott's AI Agent")
+st.title("Chat with Eliott's Professional Agent")
 st.caption("Ask anything about Eliott's profile, skills, or experience.")
 st.divider()
 

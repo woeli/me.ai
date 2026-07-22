@@ -1,42 +1,74 @@
-import chatbot
+import logging
+from pathlib import Path
+
 import streamlit as st
 
+import chatbot
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+APP_DIR = Path(__file__).parent
+PICTURES_DIR = APP_DIR / "pictures"
+PHOTO_PATH = PICTURES_DIR / "photo.png"
+USER_AVATAR_PATH = PICTURES_DIR / "user.png"
+ASSISTANT_AVATAR_PATH = PICTURES_DIR / "chatbot-logo.png"
+
+USER_AVATAR = str(USER_AVATAR_PATH) if USER_AVATAR_PATH.exists() else None
+ASSISTANT_AVATAR = str(ASSISTANT_AVATAR_PATH) if ASSISTANT_AVATAR_PATH.exists() else "🤖"
+
+
+WELCOME_MESSAGE = {
+    "role": "assistant",
+    "content": "Hi! I'm Eliott's Professional agent. Ask me anything about his experience, skills, or background.",
+}
+
 st.set_page_config(
-    page_title="Eliott Wolf | AI Assistant",
-    page_icon="🤖",
+    page_title="Eliott Wolf | Professional Assistant",
     layout="centered",
+    page_icon="🐺",
 )
+
+
 
 # --- SIDEBAR ---
 with st.sidebar:
-    st.image("/Users/wolfeliott/Desktop/me.ia/photo.png", use_container_width=True)
+    if PHOTO_PATH.exists():
+        st.image(str(PHOTO_PATH), use_container_width=True)
     st.title("Eliott Wolf")
     st.caption("Data Science Consultant & GenAI Specialist")
-    st.markdown("📍 Brussels, Belgium")
-    st.markdown("✉️ eliott.wolf@sailpeak.com")
-    st.markdown("📞 +32 484 49 09 60")
-    st.markdown("[GitHub](https://github.com/woeli)")
     st.divider()
 
+    st.markdown("**📍 Location**")
+    st.markdown("Brussels, Belgium")
+    st.markdown("**✉️ Email**")
+    st.markdown("[eliott.wolf@sailpeak.com](mailto:eliott.wolf@sailpeak.com)")
+    st.markdown("**📞 Phone**")
+    st.markdown("+32 484 49 09 60")
+
+    st.divider()
+    st.link_button("View GitHub Profile", "https://github.com/woeli", use_container_width=True)
+
+    if st.button("🗑️ Clear conversation", use_container_width=True):
+        st.session_state.messages = [WELCOME_MESSAGE]
+        st.rerun()
+
 # --- HEADER ---
-st.title("🤖 Chat with Eliott's AI Agent")
+st.title("Chat with Eliott's Professional Agent")
 st.caption("Ask anything about Eliott's profile, skills, or experience.")
+st.divider()
 
 # --- INITIALIZE SESSION STATE ---
 if "messages" not in st.session_state:
-    st.session_state.messages = [
-        {
-            "role": "assistant",
-            "content": "Hi! I'm Eliott's AI agent. Ask me anything about his experience, skills, or background.",
-        }
-    ]
+    st.session_state.messages = [WELCOME_MESSAGE]
 
 # Variable to capture button clicks
 selected_prompt = None
 
 # --- DISPLAY CHAT HISTORY ---
 for message in st.session_state.messages:
-    with st.chat_message(message["role"]):
+    avatar = ASSISTANT_AVATAR if message["role"] == "assistant" else USER_AVATAR
+    with st.chat_message(message["role"], avatar=avatar):
         st.markdown(message["content"])
 
 # --- SUGGESTED PROMPTS (Placed right below the welcome message) ---
@@ -60,18 +92,24 @@ prompt = user_input or selected_prompt
 if prompt:
     # 1. Append & render user message
     st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user"):
+    with st.chat_message("user", avatar=USER_AVATAR):
         st.markdown(prompt)
 
     # 2. Generate and render response
-    with st.chat_message("assistant"):
+    with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
         with st.spinner("Thinking..."):
             try:
                 response = chatbot.chat(prompt)
-            except Exception as e:
-                response = f"Sorry, something went wrong: {e}"
+            except Exception:
+                logger.exception("Chatbot failed to generate a response")
+                response = (
+                    "Sorry, I'm having trouble responding right now. "
+                    "Please try again in a moment, or reach out to Eliott directly."
+                )
         st.markdown(response)
 
     # 3. Save assistant message & rerun to update UI state
     st.session_state.messages.append({"role": "assistant", "content": response})
     st.rerun()
+
+st.caption("This assistant is AI-generated and may occasionally be inaccurate.")

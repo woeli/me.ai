@@ -65,51 +65,58 @@ if "messages" not in st.session_state:
 # Variable to capture button clicks
 selected_prompt = None
 
-# --- DISPLAY CHAT HISTORY ---
-for message in st.session_state.messages:
-    avatar = ASSISTANT_AVATAR if message["role"] == "assistant" else USER_AVATAR
-    with st.chat_message(message["role"], avatar=avatar):
-        st.markdown(message["content"])
+# --- CHAT CONTAINER  STATE ---
+chat_container = st.container(height=600, autoscroll=False, border=False)
+
+st.container()
+
+with chat_container:
+
+    # --- DISPLAY CHAT HISTORY ---
+    for message in st.session_state.messages:
+        avatar = ASSISTANT_AVATAR if message["role"] == "assistant" else USER_AVATAR
+        with st.chat_message(message["role"], avatar=avatar):
+            st.markdown(message["content"])
 
 # --- SUGGESTED PROMPTS (Placed right below the welcome message) ---
-if len(st.session_state.messages) == 1:
-    st.write("")  # Spacing
-    st.caption("**Suggested questions:**")
-    col1, col2 = st.columns(2)
+    if len(st.session_state.messages) == 1:
+        st.write("")  # Spacing
+        st.caption("**Suggested questions:**")
+        col1, col2 = st.columns(2)
 
-    with col1:
-        if st.button("Summarize Eliott's Profile", use_container_width=True):
-            selected_prompt = "Summarize Eliott's Profile"
+        with col1:
+            if st.button("Summarize Eliott's Profile", use_container_width=True):
+                selected_prompt = "Summarize Eliott's Profile"
 
-    with col2:
-        if st.button("How can Eliott add value to my business?", use_container_width=True):
-            selected_prompt = "How can Eliott add value to my business?"
+        with col2:
+            if st.button("How can Eliott add value to my business?", use_container_width=True):
+                selected_prompt = "How can Eliott add value to my business?"
 
 # --- USER INPUT & CHAT LOGIC ---
 user_input = st.chat_input("Ask a question about Eliott...")
 prompt = user_input or selected_prompt
 
 if prompt:
-    # 1. Append & render user message
-    st.session_state.messages.append({"role": "user", "content": prompt})
-    with st.chat_message("user", avatar=USER_AVATAR):
-        st.markdown(prompt)
+    with chat_container:
+        # 1. Append & render user message
+        st.session_state.messages.append({"role": "user", "content": prompt})
+        with st.chat_message("user", avatar=USER_AVATAR):
+            st.markdown(prompt)
 
-    # 2. Generate and render response
-    with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
-        with st.spinner("Thinking..."):
-            try:
-                response = chatbot.chat(prompt)
-            except Exception:
-                logger.exception("Chatbot failed to generate a response")
-                response = (
-                    "Sorry, I'm having trouble responding right now. "
-                    "Please try again in a moment, or reach out to Eliott directly."
-                )
-        st.markdown(response)
+        # 2. Generate and render response
+        with st.chat_message("assistant", avatar=ASSISTANT_AVATAR):
+            with st.spinner("Thinking..."):
+                try:
+                    response = chatbot.chat(prompt)
+                except Exception:
+                    logger.exception("Chatbot failed to generate a response")
+                    response = (
+                        "Sorry, I'm having trouble responding right now. "
+                        "Please try again in a moment, or reach out to Eliott directly."
+                    )
+            st.markdown(response)
 
-    # 3. Save assistant message & rerun to update UI state
-    st.session_state.messages.append({"role": "assistant", "content": response})
-    st.rerun()
+        # 3. Save assistant message & rerun to update UI state
+        st.session_state.messages.append({"role": "assistant", "content": response})
 
 st.caption("This assistant is AI-generated and may occasionally be inaccurate.")

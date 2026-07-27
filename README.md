@@ -40,3 +40,6 @@ pictures/                 # Avatars and sidebar photo
 ## Updating the profile
 
 Edit [me.md](me.md) to change what the assistant knows about Eliott — it's injected directly into the system prompt on startup.
+
+## Public Site Link
+https://eliott-wolf.streamlit.app/

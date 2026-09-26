@@ -68,27 +68,46 @@ Dates: September 2025 – Present
 
 **Client Projects:**
 
-* ESG & Sustainability AI Agent: Upskilled an ESG consultancy’s technical team on Microsoft Azure and Azure Foundry to architect and develop autonomous AI agents for streamlining complex sustainability workflows.
-
-* CSRD Compliance Copilot Engine: Led the ideation and pilot of an AI-driven reporting engine using Microsoft Copilot for a leading ESG consultancy, enabling automated CSRD compliance reporting for SME clients.
-
-* Automated Insurance Workflow (OCR & AI): Redesigned and transformed a manual car registration process for a major Belgian insurance broker. Converted complex business logic into an automated technical flow using n8n and Gemini (OCR), eliminating manual data entry bottlenecks.
-
-* Banking Digital Acquisition Framework: Developed and applied a digital marketing framework for a top Belgian bank using Design Thinking workshops to optimize the digital performance of their personal loan acquisition pipeline.
-
-* Digital Banking Acquisition Transformation: Mapped end-to-end customer journeys across six core banking products for a major financial institution, leveraging data analytics to identify drop-off points, optimize conversion funnels, and guide strategic executive decision-making.
+* Assisted in the ideation and execution of the mapping of personnel LOA, “need for cash flow,” and long-term company growth journeys to identify UI/UX friction points, translating user research into functional requirements, and prioritizing user stories for digital solutions for a large Bank..  
+    
+* Upskilled an ESG consultancy’s technical team on Microsoft Azure and Foundry to develop autonomous AI agents to streamline complex sustainability workflows.  
+    
+* Upskilled a medical company Senior Vice President on Claude AI to drive FP\&A integration, establishing the foundational milestone for the company’s enterprise AI strategy.  
+* Led the ideation and pilot of an AI-driven reporting engine (Microsoft Copilot) for a leading ESG consultancy, enabling automated CSRD compliance reporting for SME clients.  
+    
+* Transformed a manual car registration process for a major Belgian insurance broker by converting complex business logic into a technical solution using n8n and Gemini (OCR), eliminating manual data entry bottlenecks.  
+    
+* For a leading bank in Belgium, developed and applied a digital marketing framework, based on Design Thinking workshops, to enhance the digital performance of the personal loan acquisition process.
 
 Internal Initiatives & Research:
 
-* Automated Recruitment Pipeline: Built an end-to-end automated CV processing pipeline using n8n and Gemini 2.0, reducing overall processing time by 80%.
-
-* Digital Euro Feasibility Modeling: Engineered a financial forecasting model to evaluate the long-term cost feasibility of introducing the Digital Euro within the Belgian banking sector, providing data-backed insights for an executive report project.
-
-* Enterprise RAG Agent Development: Architected data governance, metadata tagging, and testing protocols for a Retrieval-Augmented Generation (RAG) agent, ensuring seamless processing, querying, and high accuracy across 2,400+ technical documents.
-
-* Technical Upskilling & Enablement: Spearheaded internal knowledge-sharing initiatives by designing and delivering training modules on prompt/context engineering and banking industry domain knowledge for new consultants.
-
-* Financial AI Barometer: Led end-to-end data collection (Tally) and quantitative analysis (Python/Pandas) for a national survey evaluating AI implementation across Belgium's banking and insurance sectors; synthesized findings and delivered public keynote presentations to industry leaders.
+* Facilitated data collection and modernized evaluation criteria for a flagship annual report on Belgian, Dutch, and French banking websites, ensuring metrics aligned with current market realities and digital trends.  
+    
+* Engineered an end-to-end recruitment analytics dashboard, integrating multi-source data streams to evaluate full-funnel talent acquisition metrics and optimize hiring efficiency.  
+    
+* Directed data collection and analysis for a flagship annual report on the state of AI in banking and insurance, widely recognized as a benchmark reference across the Belgian financial industry.  
+    
+* Developed a Python-based automated pipeline leveraging Gemini to process monthly HR data, delivering actionable management reports and significantly reducing manual analysis time.  
+    
+* Created a strategic presentation for two major insurance and credit leaders on "The Website of Tomorrow," demonstrating how integrating a RAG pipeline into site search transforms user discovery.  
+    
+* Evaluated Model Context Protocol (MCP) capabilities for internal tool integration and engineered a custom FastMCP server, enabling seamless ChatGPT iframe interactions for client demonstrations.  
+    
+* Co-Engineered a central FastAPI automation platform to consolidate internal tools, enhancing operational efficiency company-wide. Managed end-to-end technical documentation and participated in Agile sprints to align features with business needs.  
+    
+* Developed an automated CV pipeline from scratch, using n8n and Gemini 2.0, achieving a 80% reduction in processing time and streamlining the recruitment funnel.  
+    
+* Developed a high-level Business Case and financial forecasting model to assess the long-term feasibility of the Digital Euro. Delivered data-backed strategic insights for executive-level reporting on the future of the Belgian banking landscape.  
+    
+* Supported the creation, training, and deployment of a RAG-based agent by architecting data governance, metadata, and testing processes, ensuring the seamless processing and querying of 2,400+ technical documents.  
+    
+* Authored a research article evaluating the integration of deposit tokenization and Agentic AI into corporate banking products. Delivered innovative strategic insights on automated liquidity and programmable money to inform future tech-stack decisions.  
+    
+* Authored a comprehensive article evaluating n8n’s integration capabilities and enterprise application potential within the automation landscape. Provided actionable tech-stack insights to optimize operational workflows.  
+    
+* Directed the User Acceptance Testing (UAT) phase for internal digital assets; drafted comprehensive test plans, executed functional test cases, and managed defect tracking to ensure 100% alignment with initial business requirements.  
+    
+* Engineered internal training modules on Prompt Engineering and banking industry domain knowledge, bridging technical gaps and ensuring standardized "Consultant Persona" quality across the team.
 
 Biocodex Benelux | Brussels, Belgium
 Company description: Family-owned French pharmaceutical company since 1953, serving 100+ countries with innovative healthcare solutions across microbiota care, women's health, and orphan diseases, generating €500M+ revenue with 1,600+ employees globally.

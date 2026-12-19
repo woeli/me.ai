@@ -21,6 +21,16 @@ A Streamlit chatbot that answering questions from recruiters and visitors about 
    GENAI_API_KEY=your_api_key_here
    ```
 
+   To enable the sidebar contact form, add SMTP credentials too (same keys in Streamlit Cloud → App settings → Secrets):
+
+   ```
+   SMTP_USER=you@example.com
+   SMTP_PASSWORD=your_app_password   # Gmail/Workspace: create an App Password
+   CONTACT_TO=you@example.com        # optional, defaults to SMTP_USER
+   SMTP_HOST=smtp.gmail.com          # optional
+   SMTP_PORT=465                     # optional, 587 for STARTTLS
+   ```
+
 3. Run the app:
 
    ```bash

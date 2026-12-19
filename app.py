@@ -4,6 +4,7 @@ from pathlib import Path
 import streamlit as st
 
 import chatbot
+import contact
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -31,25 +32,54 @@ st.set_page_config(
 
 
 
+# --- CONTACT DIALOG ---
+@st.dialog("✉️ Contact Eliott")
+def contact_dialog():
+    if st.session_state.get("contact_sent"):
+        st.success("Thanks! Your message was sent. Eliott will get back to you soon.")
+        return
+    if not contact.is_configured():
+        st.info("The contact form is temporarily unavailable. Please try again later.")
+        return
+
+    with st.form("contact_form", border=False):
+        contact_name = st.text_input("Your name", max_chars=100)
+        contact_email = st.text_input("Your email", max_chars=200)
+        contact_message = st.text_area("Message", max_chars=3000, height=160)
+        submitted = st.form_submit_button("Send message", width="stretch", type="primary")
+
+    if submitted:
+        if not contact_name.strip() or not contact_message.strip():
+            st.error("Please fill in your name and a message.")
+        elif not contact.is_valid_email(contact_email):
+            st.error("Please enter a valid email address.")
+        else:
+            try:
+                with st.spinner("Sending..."):
+                    contact.send_contact_email(contact_name, contact_email, contact_message)
+                st.session_state.contact_sent = True
+                st.success("Thanks! Your message was sent. Eliott will get back to you soon.")
+            except Exception:
+                logger.exception("Failed to send contact email")
+                st.error("Sorry, the message couldn't be sent. Please try again later.")
+
+
 # --- SIDEBAR ---
 with st.sidebar:
     if PHOTO_PATH.exists():
-        st.image(str(PHOTO_PATH), use_container_width=True)
+        st.image(str(PHOTO_PATH), width="stretch")
     st.title("Eliott Wolf")
     st.caption("Data Science Consultant & GenAI Specialist")
+    st.caption("📍 Brussels, Belgium")
     st.divider()
 
-    st.markdown("**📍 Location**")
-    st.markdown("Brussels, Belgium")
-    st.markdown("**✉️ Email**")
-    st.markdown("[eliott.wolf@sailpeak.com](mailto:eliott.wolf@sailpeak.com)")
-    st.markdown("**📞 Phone**")
-    st.markdown("+32 484 49 09 60")
+    if st.button("✉️ Contact me", width="stretch", type="primary"):
+        contact_dialog()
 
     st.divider()
-    st.link_button("View GitHub Profile", "https://github.com/woeli", use_container_width=True)
+    st.link_button("View GitHub Profile", "https://github.com/woeli", width="stretch")
 
-    if st.button("🗑️ Clear conversation", use_container_width=True):
+    if st.button("🗑️ Clear conversation", width="stretch"):
         st.session_state.messages = [WELCOME_MESSAGE]
         st.rerun()
 
@@ -65,6 +95,12 @@ if "messages" not in st.session_state:
 # Variable to capture button clicks
 selected_prompt = None
 
+
+def contact_link(message_index: int):
+    """Small link-style button under an assistant message that opens the contact form."""
+    if st.button("✉️ Contact Eliott", key=f"contact_link_{message_index}", type="tertiary"):
+        contact_dialog()
+
 # --- CHAT CONTAINER  STATE ---
 chat_container = st.container(height=600, autoscroll=False, border=False)
 
@@ -73,23 +109,25 @@ st.container()
 with chat_container:
 
     # --- DISPLAY CHAT HISTORY ---
-    for message in st.session_state.messages:
+    for i, message in enumerate(st.session_state.messages):
         avatar = ASSISTANT_AVATAR if message["role"] == "assistant" else USER_AVATAR
         with st.chat_message(message["role"], avatar=avatar):
             st.markdown(message["content"])
+            if message["role"] == "assistant":
+                contact_link(i)
 
-# --- SUGGESTED PROMPTS (Placed right below the welcome message) ---
+# --- SUGGESTED PROMPTS  ---
     if len(st.session_state.messages) == 1:
         st.write("")  # Spacing
         st.caption("**Suggested questions:**")
         col1, col2 = st.columns(2)
 
         with col1:
-            if st.button("Summarize Eliott's Profile", use_container_width=True):
+            if st.button("Summarize Eliott's Profile", width="stretch"):
                 selected_prompt = "Summarize Eliott's Profile"
 
         with col2:
-            if st.button("How can Eliott add value to my business?", use_container_width=True):
+            if st.button("How can Eliott add value to my business?", width="stretch"):
                 selected_prompt = "How can Eliott add value to my business?"
 
 # --- USER INPUT & CHAT LOGIC ---
@@ -115,8 +153,9 @@ if prompt:
                         "Please try again in a moment, or reach out to Eliott directly."
                     )
             st.markdown(response)
+            contact_link(len(st.session_state.messages))
 
         # 3. Save assistant message & rerun to update UI state
         st.session_state.messages.append({"role": "assistant", "content": response})
 
-st.caption("This assistant is AI-generated and may occasionally be inaccurate.")
+st.caption("This response is AI-generated and may occasionally be inaccurate.")

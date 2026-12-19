@@ -41,5 +41,11 @@ pictures/                 # Avatars and sidebar photo
 
 Edit [me.md](me.md) to change what the assistant knows about Eliott — it's injected directly into the system prompt on startup.
 
+### Weekly CV sync
+
+[scripts/update_cv.py](scripts/update_cv.py) downloads the CV from a public Google Doc and writes it into `me.md` between `<!-- CV:START -->` and `<!-- CV:END -->` (the rest of the file is untouched). The [update-cv workflow](.github/workflows/update-cv.yml) runs it every Monday and commits the change, which redeploys the Streamlit app.
+
+Setup: share the Google Doc as "Anyone with the link can view", then add a repository secret `CV_DOC_ID` containing the doc ID (the part between `/d/` and `/edit` in its URL). Run locally with `CV_DOC_ID=<id> python scripts/update_cv.py`.
+
 ## Public Site Link
 https://eliott-wolf.streamlit.app/

@@ -1,3 +1,5 @@
 streamlit==1.60.0
 google-genai==2.11.0
 python-dotenv==1.2.1
+# Streamlit 1.60 fails to serve images with Starlette >= 1 (500 "Expected ASGI message http.response.start")
+starlette<1

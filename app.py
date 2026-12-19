@@ -101,10 +101,10 @@ def contact_link(message_index: int):
     if st.button("✉️ Contact Eliott", key=f"contact_link_{message_index}", type="tertiary"):
         contact_dialog()
 
-# --- CHAT CONTAINER  STATE ---
-chat_container = st.container(height=600, autoscroll=False, border=False)
-
-st.container()
+# --- CHAT CONTAINER ---
+# No fixed height: with a chat input on the page, Streamlit scrolls the page to the
+# bottom whenever it overflows the screen, so a tall box would hide the header on load.
+chat_container = st.container(border=False)
 
 with chat_container:
 
@@ -158,4 +158,6 @@ if prompt:
         # 3. Save assistant message & rerun to update UI state
         st.session_state.messages.append({"role": "assistant", "content": response})
 
-st.caption("This response is AI-generated and may occasionally be inaccurate.")
+# Pinned under the chat input, in the bottom bar, instead of in the page flow.
+with st.bottom:
+    st.caption("This response is AI-generated and may occasionally be inaccurate.")

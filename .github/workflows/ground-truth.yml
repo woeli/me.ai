@@ -1,0 +1,27 @@
+name: Ground-truth tests
+
+on:
+  push:
+  workflow_dispatch: # Allows a manual run from the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  ground-truth:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Run the 10 ground-truth questions
+        env:
+          GENAI_API_KEY: ${{ secrets.GENAI_API_KEY }}
+        run: python -m pytest tests -v

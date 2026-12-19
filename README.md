@@ -57,5 +57,18 @@ Edit [me.md](me.md) to change what the assistant knows about Eliott — it's inj
 
 Setup: share the Google Doc as "Anyone with the link can view", then add a repository secret `CV_DOC_ID` containing the doc ID (the part between `/d/` and `/edit` in its URL). Run locally with `CV_DOC_ID=<id> python scripts/update_cv.py`.
 
+## Ground-truth tests
+
+[tests/ground_truth.json](tests/ground_truth.json) holds 10 reference questions with the facts each answer must contain (`must_include`: every group must match at least one of its alternatives) and must not contain (`must_not_include`). Matching ignores case and accents. Each question is sent to a fresh chat session, so the questions don't influence each other.
+
+The [ground-truth workflow](.github/workflows/ground-truth.yml) runs them on every push. It needs a repository secret `GENAI_API_KEY`. Run locally with:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests -v
+```
+
+When the CV legitimately changes (new job, new certification…), update the matching case in `ground_truth.json`.
+
 ## Public Site Link
 https://eliott-wolf.streamlit.app/

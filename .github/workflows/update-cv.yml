@@ -1,0 +1,36 @@
+name: Weekly CV sync
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Every Monday at 06:00 UTC
+  workflow_dispatch: # Allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update-cv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download CV into me.md
+        env:
+          CV_DOC_ID: ${{ secrets.CV_DOC_ID }}
+        run: python scripts/update_cv.py
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet me.md; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add me.md
+          git commit -m "chore: weekly CV sync"
+          git push

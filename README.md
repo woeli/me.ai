@@ -61,12 +61,14 @@ Setup: share the Google Doc as "Anyone with the link can view", then add a repos
 
 [tests/ground_truth.json](tests/ground_truth.json) holds 10 reference questions with the facts each answer must contain (`must_include`: every group must match at least one of its alternatives) and must not contain (`must_not_include`). Matching ignores case and accents. Each question is sent to a fresh chat session, so the questions don't influence each other.
 
-The [ground-truth workflow](.github/workflows/ground-truth.yml) runs them on every push. It needs a repository secret `GENAI_API_KEY`. Run locally with:
+They run locally before every `git push` through the [pre-push hook](.githooks/pre-push), using the `GENAI_API_KEY` from `.env`; a failing test cancels the push. Enable the hook once per clone:
 
 ```bash
 pip install -r requirements-dev.txt
-python -m pytest tests -v
+git config core.hooksPath .githooks
 ```
+
+Run the tests by hand with `python -m pytest tests -v`, or skip them for one push with `git push --no-verify`.
 
 When the CV legitimately changes (new job, new certification…), update the matching case in `ground_truth.json`.
 

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Runs the 10 ground-truth questions before every push; a failure blocks the push.
+# Skip once with: git push --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+# Git hooks don't see shell aliases: pick the first Python that has the test dependencies.
+PY=""
+for candidate in "$PYTHON" .venv/bin/python python3.13 python3 python; do
+    [ -n "$candidate" ] || continue
+    if "$candidate" -c "import pytest, google.genai, dotenv" >/dev/null 2>&1; then
+        PY="$candidate"
+        break
+    fi
+done
+
+if [ -z "$PY" ]; then
+    echo "pre-push: no Python with pytest, google-genai and python-dotenv found."
+    echo "          Run: pip install -r requirements-dev.txt  (or set PYTHON=/path/to/python)"
+    exit 1
+fi
+
+echo "pre-push: running ground-truth tests with $PY..."
+if ! "$PY" -m pytest tests -q; then
+    echo ""
+    echo "pre-push: ground-truth tests failed, push cancelled."
+    echo "          Fix the answers (or update tests/ground_truth.json), or skip with: git push --no-verify"
+    exit 1
+fi

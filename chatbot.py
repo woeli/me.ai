@@ -1,4 +1,6 @@
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
@@ -9,8 +11,7 @@ load_dotenv()
 client = genai.Client(api_key=os.getenv("GENAI_API_KEY"))
 
 # Read your profile document
-with open("me.md", "r", encoding="utf-8") as f:
-    me = f.read()
+me = (Path(__file__).parent / "me.md").read_text(encoding="utf-8")
 
 SYSTEM_INSTRUCTION = f"""
 Act as Eliott Wolf's personal AI Agent. Your tone is professional, dynamic, and polite.
@@ -28,15 +29,22 @@ Your primary task is to represent Eliott to recruiters using the information in 
 </me>
 """
 
-# Create the chat session using the correct model and GenerateContentConfig
-chat_session = client.chats.create(
-    model="gemini-3.1-flash-lite",
-    config=types.GenerateContentConfig(
-        system_instruction=SYSTEM_INSTRUCTION,
-        temperature=0.7,
-        #tools=[{"google_search": {}}]
+MODEL = "gemini-3.1-flash-lite"
+
+
+def create_session():
+    """Start a new chat session with no history (also used by the ground-truth tests)."""
+    return client.chats.create(
+        model=MODEL,
+        config=types.GenerateContentConfig(
+            system_instruction=SYSTEM_INSTRUCTION,
+            temperature=0.7,
+            #tools=[{"google_search": {}}]
+        )
     )
-)
+
+
+chat_session = create_session()
 
 def chat(prompt: str) -> str:
     response = chat_session.send_message(prompt)
